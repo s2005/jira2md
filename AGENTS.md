@@ -8,7 +8,7 @@
 
 | Path | Purpose |
 | ---- | ------- |
-| `src/jira2md/` | Library and CLI source (Python >= 3.10) |
+| `src/jira2md/` | Library and CLI source (Python >= 3.11) |
 | `src/jira2md/cli.py` | Click CLI, orchestration, exit-code mapping |
 | `src/jira2md/client.py` | httpx Jira REST client, retry/backoff, pagers |
 | `src/jira2md/config.py` | Credential resolution (flags, env vars, `.env` file) |
@@ -66,7 +66,7 @@ Tests must pass and lint/typing must be clean before committing.
 
 ## Code conventions
 
-- **Language**: Python >= 3.10
+- **Language**: Python >= 3.11
 - **Line length**: 88 characters maximum
 - **Imports**: Absolute imports, sorted by Ruff
 - **Naming**: `snake_case` functions, `PascalCase` classes

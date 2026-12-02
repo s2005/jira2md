@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, cast
@@ -105,7 +105,7 @@ def _build_context(
     context: dict[str, Any] = {
         "issues": issues,
         "base_url": credentials.url,
-        "now": now or datetime.now(timezone.utc),
+        "now": now or datetime.now(UTC),
         "fields": {},
         "config": {
             "frontmatter": not params.get("no_frontmatter"),
@@ -213,7 +213,7 @@ async def _fetch_one(
                 key,
                 payload,
                 meta={
-                    "fetched_at": datetime.now(timezone.utc).isoformat(),
+                    "fetched_at": datetime.now(UTC).isoformat(),
                     "etag": meta.get("etag"),
                     "fields": fields or DEFAULT_FIELDS,
                     "endpoint": f"/rest/api/2/issue/{key}",
@@ -307,7 +307,7 @@ async def _run_jql(
                     key,
                     payload,
                     meta={
-                        "fetched_at": datetime.now(timezone.utc).isoformat(),
+                        "fetched_at": datetime.now(UTC).isoformat(),
                         "fields": fields,
                         "endpoint": "/rest/api/2/search/jql",
                     },

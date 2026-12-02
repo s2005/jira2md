@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -22,7 +22,7 @@ from jira2md.filters import (
 )
 from jira2md.model import Attachment, Issue, User
 
-_NOW = datetime(2026, 1, 8, 12, 0, tzinfo=timezone.utc)
+_NOW = datetime(2026, 1, 8, 12, 0, tzinfo=UTC)
 
 
 def _issue(**overrides: object) -> Issue:
@@ -134,7 +134,7 @@ class TestSlugFilter:
 
 class TestIsodateFilter:
     def test_datetime_passthrough(self) -> None:
-        value = datetime(2024, 1, 2, 3, 4, tzinfo=timezone.utc)
+        value = datetime(2024, 1, 2, 3, 4, tzinfo=UTC)
         assert isodate_filter(value) == "2024-01-02T03:04:00+00:00"
 
     def test_jira_string_parsed(self) -> None:
@@ -148,15 +148,15 @@ class TestIsodateFilter:
 
 class TestReldateFilter:
     def test_days_ago(self) -> None:
-        value = datetime(2026, 1, 5, 12, 0, tzinfo=timezone.utc)
+        value = datetime(2026, 1, 5, 12, 0, tzinfo=UTC)
         assert reldate_filter(value, now=_NOW) == "3 days ago"
 
     def test_hours_ago(self) -> None:
-        value = datetime(2026, 1, 8, 9, 0, tzinfo=timezone.utc)
+        value = datetime(2026, 1, 8, 9, 0, tzinfo=UTC)
         assert reldate_filter(value, now=_NOW) == "3 hours ago"
 
     def test_future(self) -> None:
-        value = datetime(2026, 1, 10, 12, 0, tzinfo=timezone.utc)
+        value = datetime(2026, 1, 10, 12, 0, tzinfo=UTC)
         assert reldate_filter(value, now=_NOW) == "in 2 days"
 
     def test_just_now(self) -> None:

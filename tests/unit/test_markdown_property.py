@@ -8,7 +8,7 @@ must be balanced (every fence opened is closed).
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +19,7 @@ from jira2md.model import Issue
 from jira2md.render import render
 
 FIXTURES = Path(__file__).parent / "fixtures"
-NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
+NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def load_issue_payload() -> dict[str, Any]:

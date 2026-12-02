@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/s2005/jira2md/actions/workflows/ci.yml/badge.svg)](https://github.com/s2005/jira2md/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/s2005/jira2md)](https://github.com/s2005/jira2md/releases)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A standalone, fetch-only CLI that downloads Jira work items over REST API v2 and renders them as Markdown through Jinja2 templates. It never writes to Jira.
