@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Mapping
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 
 import yaml
@@ -96,9 +96,9 @@ def reldate_filter(value: Any, *, now: datetime | None = None) -> str:
         value = _parse_datetime(value)
     if not isinstance(value, datetime):
         return ""
-    reference = now or datetime.now(timezone.utc)
+    reference = now or datetime.now(UTC)
     if value.tzinfo is None:
-        value = value.replace(tzinfo=timezone.utc)
+        value = value.replace(tzinfo=UTC)
     delta = reference - value
     seconds = int(delta.total_seconds())
     future = seconds < 0

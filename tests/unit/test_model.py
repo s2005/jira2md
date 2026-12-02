@@ -1,7 +1,7 @@
 """Tests for the jira2md normalised model."""
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -45,8 +45,8 @@ class TestFromApi:
 
     def test_timestamps_are_tz_aware(self, issue_payload: dict) -> None:
         issue = Issue.from_api(issue_payload)
-        assert issue.created == datetime(2024, 1, 15, 10, 30, tzinfo=timezone.utc)
-        assert issue.updated == datetime(2024, 2, 20, 14, 45, tzinfo=timezone.utc)
+        assert issue.created == datetime(2024, 1, 15, 10, 30, tzinfo=UTC)
+        assert issue.updated == datetime(2024, 2, 20, 14, 45, tzinfo=UTC)
         assert issue.resolved is None
 
     def test_collection_fields(self, issue_payload: dict) -> None:
